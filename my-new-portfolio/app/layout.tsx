@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Charuka Prabhasha Herath | UI/UX Designer & Undergraduate",
+  title: "Charuka Portfolio",
   description:
     "Portfolio of Charuka Prabhasha Herath — IT Undergraduate at SLIIT and UI/UX Designer specializing in user-centered web and mobile interfaces.",
 };
