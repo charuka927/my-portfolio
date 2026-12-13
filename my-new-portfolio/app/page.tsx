@@ -78,6 +78,11 @@ export default function Home() {
       setFormData({ name: "", email: "", subject: "", message: "" });
     }, 500);
   };
+
+  const handleHireMeClick = () => {
+    setIsOpen(false);
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
   const { scrollY } = useScroll();
   const navBackground = useTransform(scrollY, [0, 120], ["rgba(0,0,0,0.5)", "rgba(0,0,0,0.8)"]);
   const navBorder = useTransform(scrollY, [0, 120], ["rgba(255,255,255,0.1)", "rgba(255,255,255,0.25)"]);
@@ -147,7 +152,13 @@ export default function Home() {
             I am a motivated IT undergraduate at SLIIT with a deep passion for UI/UX design and user-centered development. I specialize in bridging the gap between technical functionality and aesthetic design, ensuring that every interface I build is clean, intuitive, and user-friendly. With a solid foundation in modern web frameworks and design tools like Figma, I am eager to apply my skills to real-world projects and grow as a UI/UX professional.
           </p>
           <div className="flex gap-4">
-            <button className="bg-cyan-900/30 border border-cyan-500 px-8 py-3 rounded-full font-semibold hover:bg-cyan-500 transition-all">Hire Me</button>
+            <button
+              type="button"
+              onClick={handleHireMeClick}
+              className="cursor-pointer bg-cyan-900/30 border border-cyan-500 px-8 py-3 rounded-full font-semibold hover:bg-cyan-500 hover:text-gray-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 transition-all"
+            >
+              Hire Me
+            </button>
             <button 
               onClick={() => setIsModalOpen(true)}
               className="border border-purple-500 px-8 py-3 rounded-full font-semibold hover:bg-purple-900 transition-all"
