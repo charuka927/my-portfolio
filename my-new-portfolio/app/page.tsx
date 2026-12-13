@@ -10,6 +10,8 @@ export default function Home() {
   const navBackground = useTransform(scrollY, [0, 120], ["rgba(0,0,0,0.5)", "rgba(0,0,0,0.8)"]);
   const navBorder = useTransform(scrollY, [0, 120], ["rgba(255,255,255,0.1)", "rgba(255,255,255,0.25)"]);
 
+  const navItems = ['Home', 'About', 'Experience', 'Education', 'Skills', 'Projects', 'Contact'];
+
   return (
     <main className="relative min-h-screen overflow-hidden bg-[url('/bck.jpg')] bg-cover bg-center bg-fixed text-white">
       <div className="absolute inset-0 bg-black/80" />
@@ -26,7 +28,7 @@ export default function Home() {
 
         {/* Desktop Menu */}
         <div className="hidden md:flex space-x-10 text-lg">
-          {['Home', 'About', 'Education', 'Skills', 'Projects', 'Contact'].map((item) => (
+          {navItems.map((item) => (
             <motion.a 
               key={item} 
               href={`#${item.toLowerCase()}`} 
@@ -52,7 +54,7 @@ export default function Home() {
               exit={{ opacity: 0, y: -20 }}
               className="absolute top-20 left-0 w-full bg-gray-900/95 p-8 flex flex-col items-center space-y-6 md:hidden rounded-lg z-40 border border-cyan-500/20"
             >
-              {['Home', 'About', 'Education', 'Skills', 'Projects', 'Contact'].map((item) => (
+              {navItems.map((item) => (
                 <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setIsOpen(false)} className="text-xl font-medium hover:text-cyan-400">
                   {item}
                 </a>
@@ -118,6 +120,63 @@ export default function Home() {
           </div>
         )}
       </AnimatePresence>
+
+      {/* Experience Section */}
+      <section id="experience" className="py-16 scroll-mt-20">
+        <div className="text-center mb-10">
+          <p className="text-cyan-400 font-bold tracking-widest uppercase mb-2">Experience</p>
+          <h2 className="text-4xl font-bold">Work Experience</h2>
+        </div>
+
+        <div className="mx-auto grid max-w-4xl gap-8">
+          {[
+            {
+              role: "UI/UX Designer Intern",
+              company: "Gamage Recruiters (Pvt) Ltd",
+              duration: "July 2026 – Present",
+              highlights: [
+                "Designing responsive web and mobile UI/UX interfaces in Figma.",
+                "Collaborating across multi-module design projects and maintaining consistent design guidelines.",
+                "Reviewing daily graphic design tasks for fellow interns.",
+              ],
+            },
+          ].map((item, index) => (
+            <motion.div
+              key={index}
+              whileHover={{ y: -6, scale: 1.01, borderColor: "#22d3ee" }}
+              className="rounded-2xl border border-gray-800 bg-gray-900/90 p-7 shadow-lg shadow-black/20 backdrop-blur-sm transition-all"
+            >
+              <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-6 w-6" aria-hidden="true">
+                      <rect x="3" y="7" width="18" height="13" rx="2" />
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2" />
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 12h18" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-semibold text-cyan-400">{item.role}</h3>
+                    <p className="mt-1 text-base font-medium text-gray-200">{item.company}</p>
+                  </div>
+                </div>
+                <span className="inline-flex w-fit items-center rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-sm font-medium text-cyan-300">
+                  {item.duration}
+                </span>
+              </div>
+
+              <ul className="space-y-3 text-sm leading-relaxed text-gray-300">
+                {item.highlights.map((point, pointIndex) => (
+                  <li key={pointIndex} className="flex items-start gap-3">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
+        </div>
+      </section>
 
       {/* Education Section */}
       <section id="education" className="py-16 scroll-mt-20">
