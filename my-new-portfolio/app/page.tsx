@@ -63,10 +63,10 @@ export default function Home() {
       </motion.nav>
 
       {/* Hero Section */}
-      <section className="flex flex-col-reverse md:flex-row items-center justify-between gap-12 mb-32">
+      <section id="home" className="scroll-mt-24 md:scroll-mt-28 flex flex-col-reverse md:flex-row items-center justify-between gap-12 mb-32">
         <div className="md:w-1/2 space-y-6">
           <h1 className="text-5xl md:text-7xl font-bold">
-            Hi, I'm <br></br><span className="text-cyan-400">Charuka Prabhasha Herath</span>
+            Hi, I&apos;m <br /><span className="text-cyan-400">Charuka Prabhasha Herath</span>
           </h1>
           <h2 className="text-3xl mt-4 text-blue-300">Undergraduate</h2>
           <p className="text-gray-400 text-lg leading-relaxed max-w-lg">
@@ -101,7 +101,7 @@ export default function Home() {
       {/* CV Download Modal */}
       <AnimatePresence>
         {isModalOpen && (
-          <div className="fixed inset-0 flex items-center justify-center z-50 bg-black/80 p-4">
+          <div className="fixed inset-0 flex items-center justify-center z-[110] bg-black/80 p-4">
             <motion.div 
               initial={{ scale: 0.9, opacity: 0 }} 
               animate={{ scale: 1, opacity: 1 }} 
