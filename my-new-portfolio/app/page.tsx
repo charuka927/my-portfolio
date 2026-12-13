@@ -120,10 +120,10 @@ export default function Home() {
       </AnimatePresence>
 
       {/* Education Section */}
-      <section id="education" className="mb-24">
+      <section id="education" className="py-16 scroll-mt-20">
         <div className="text-center mb-10">
-          <p className="text-cyan-400 uppercase tracking-[0.3em] text-sm mb-3">Education</p>
-          <h2 className="text-4xl font-bold">Academic Journey</h2>
+          <p className="text-cyan-400 font-bold tracking-widest uppercase mb-2">Education</p>
+          <h2 className="text-4xl font-bold">My Academic Journey</h2>
         </div>
 
         <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
@@ -193,16 +193,17 @@ export default function Home() {
       </section>
 
       {/* Skills Section */}
-      <section id="skills" className="mb-24">
+      <section id="skills" className="py-16 scroll-mt-20">
         <div className="text-center mb-10">
-          <p className="text-cyan-400 uppercase tracking-[0.3em] text-sm mb-3">Skills</p>
-          <h2 className="text-4xl font-bold">What I Work With</h2>
+          <p className="text-cyan-400 font-bold tracking-widest uppercase mb-2">Skills</p>
+          <h2 className="text-4xl font-bold">Technical Expertise</h2>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-3">
           {[
             {
               title: "Frontend",
+              accent: "cyan",
               icon: (
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M8 3H5a2 2 0 00-2 2v3m0 10v3a2 2 0 002 2h3m8-18h3a2 2 0 012 2v3m0 10v3a2 2 0 01-2 2h-3" />
@@ -213,6 +214,7 @@ export default function Home() {
             },
             {
               title: "Backend",
+              accent: "purple",
               icon: (
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5">
                   <rect x="4" y="4" width="16" height="16" rx="2" />
@@ -222,7 +224,8 @@ export default function Home() {
               skills: ["Node.js", "Express", "REST APIs", "MongoDB", "Firebase"],
             },
             {
-              title: "Tools",
+              title: "Tools & Design",
+              accent: "amber",
               icon: (
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M10 4H6a2 2 0 00-2 2v4m10-6h4a2 2 0 012 2v4M4 14v4a2 2 0 002 2h4m10-6v4a2 2 0 01-2 2h-4" />
@@ -231,37 +234,68 @@ export default function Home() {
               ),
               skills: ["Git", "GitHub", "Figma", "VS Code", "Postman"],
             },
-          ].map((category, index) => (
-            <motion.div
-              key={index}
-              whileHover={{ y: -6, scale: 1.01, borderColor: "#22d3ee", boxShadow: "0 0 0 1px rgba(34,211,238,0.15), 0 0 24px rgba(34,211,238,0.15)" }}
-              className="rounded-2xl border border-gray-800 bg-gray-900/90 p-6 shadow-lg shadow-black/20 transition-all"
-            >
-              <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
-                  {category.icon}
-                </div>
-                <h3 className="text-xl font-semibold text-cyan-400">{category.title}</h3>
-              </div>
+          ].map((category, index) => {
+            const accentStyles = {
+              cyan: {
+                border: "border-cyan-500/50",
+                title: "text-cyan-400",
+                iconWrap: "border-cyan-500/30 bg-cyan-900/20 text-cyan-400",
+                badge: "border-cyan-500/20 bg-cyan-900/20 text-cyan-200 hover:border-cyan-400 hover:bg-cyan-800/30",
+                hoverGlow: "0 0 0 1px rgba(34,211,238,0.15), 0 0 24px rgba(34,211,238,0.2)",
+              },
+              purple: {
+                border: "border-purple-500/50",
+                title: "text-purple-400",
+                iconWrap: "border-purple-500/30 bg-purple-900/20 text-purple-400",
+                badge: "border-purple-500/20 bg-purple-900/20 text-purple-200 hover:border-purple-400 hover:bg-purple-800/30",
+                hoverGlow: "0 0 0 1px rgba(168,85,247,0.15), 0 0 24px rgba(168,85,247,0.2)",
+              },
+              amber: {
+                border: "border-amber-500/50",
+                title: "text-amber-400",
+                iconWrap: "border-amber-500/30 bg-amber-900/20 text-amber-400",
+                badge: "border-amber-500/20 bg-amber-900/20 text-amber-200 hover:border-amber-400 hover:bg-amber-800/30",
+                hoverGlow: "0 0 0 1px rgba(245,158,11,0.15), 0 0 24px rgba(245,158,11,0.2)",
+              },
+            };
 
-              <div className="flex flex-wrap gap-3">
-                {category.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-2 text-sm text-gray-200 transition-all hover:border-cyan-400 hover:bg-cyan-500/20"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+            const style = accentStyles[category.accent as keyof typeof accentStyles];
+
+            return (
+              <motion.div
+                key={index}
+                whileHover={{ y: -6, scale: 1.01, borderColor: style.border.replace("border-", "").replace("/50", ""), boxShadow: style.hoverGlow }}
+                className={`rounded-2xl border bg-gray-900/90 p-6 shadow-lg shadow-black/20 backdrop-blur-sm transition-all ${style.border}`}
+              >
+                <div className="mb-4 flex items-center gap-3">
+                  <div className={`flex h-10 w-10 items-center justify-center rounded-full border ${style.iconWrap}`}>
+                    {category.icon}
+                  </div>
+                  <h3 className={`text-xl font-semibold ${style.title}`}>{category.title}</h3>
+                </div>
+
+                <div className="flex flex-wrap gap-3">
+                  {category.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className={`rounded-full border px-3 py-2 text-sm text-gray-200 transition-all ${style.badge}`}
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </section>
 
       {/* Projects Section */}
-      <section id="projects">
-        <h2 className="text-4xl font-bold text-center mb-12">My Projects</h2>
+      <section id="projects" className="py-16 scroll-mt-20">
+        <div className="text-center mb-10">
+          <p className="text-cyan-400 font-bold tracking-widest uppercase mb-2">Projects</p>
+          <h2 className="text-4xl font-bold">My Recent Work</h2>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {[
             { title: 'Air Ticket Reservation System', desc: 'Airline reservation system with search filters.' },
