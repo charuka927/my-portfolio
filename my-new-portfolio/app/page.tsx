@@ -3,7 +3,8 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 
-const CONTACT_EMAIL = "charuka.herath@example.com";
+const CONTACT_EMAIL = "hmcpherath927@gmail.com";
+const CONTACT_PHONE = "+94773121506";
 
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false);
@@ -494,6 +495,23 @@ export default function Home() {
               </div>
             </div>
 
+            {/* Phone Card */}
+            <div className="rounded-xl border border-gray-800 bg-gray-900/90 p-6 backdrop-blur-sm transition-colors hover:border-cyan-500/50">
+              <div className="flex items-center gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-5 w-5" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">Phone</p>
+                  <a href={`tel:${CONTACT_PHONE}`} className="text-base font-medium text-cyan-400 hover:underline">
+                    {CONTACT_PHONE}
+                  </a>
+                </div>
+              </div>
+            </div>
+
             {/* Location Card */}
             <div className="rounded-xl border border-gray-800 bg-gray-900/90 p-6 backdrop-blur-sm transition-colors hover:border-cyan-500/50">
               <div className="flex items-center gap-4">
@@ -505,7 +523,7 @@ export default function Home() {
                 </div>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">Location</p>
-                  <p className="text-base font-medium text-gray-200">Sri Lanka</p>
+                  <p className="text-base font-medium text-gray-200">Chilaw, Sri Lanka</p>
                 </div>
               </div>
             </div>
@@ -515,7 +533,7 @@ export default function Home() {
               <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-gray-400">Profiles &amp; Socials</p>
               <div className="flex flex-wrap gap-3">
                 <a
-                  href="https://github.com/your-username"
+                  href="https://github.com/charuka927"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-lg border border-gray-700 bg-gray-800/80 px-4 py-2.5 text-sm font-medium text-gray-200 transition-all hover:border-cyan-400 hover:text-cyan-300"
@@ -526,7 +544,7 @@ export default function Home() {
                   GitHub
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/your-profile"
+                  href="https://www.linkedin.com/in/charukaprabhasha927/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-lg border border-gray-700 bg-gray-800/80 px-4 py-2.5 text-sm font-medium text-gray-200 transition-all hover:border-cyan-400 hover:text-cyan-300"
